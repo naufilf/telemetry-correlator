@@ -1,0 +1,14 @@
+bazel-*
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+cover.out
+.vscode/
+.DS_Store
+Thumbs.db
+
+MODULE.bazel.lock

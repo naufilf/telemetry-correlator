@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package fleet.health.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/naufilf/correlator/proto";
+
+// Stream A: Host telemetry
+message HostHeartbeat {
+  string hostname = 1;
+  google.protobuf.Timestamp event_time = 2;
+  float cpu_utilization = 3;
+  float gpu_utilization = 4;
+}
+
+// Stream B: BMC telemetry
+message BMCEvent {
+  string hostname = 1;
+  google.protobuf.Timestamp event_time = 2;
+
+  enum HardwareFault {
+    UNKNOWN = 0;
+    PCIE_AER_FATAL = 1;
+    PSU_VOLTAGE_DROP = 2;
+    THERMAL_THROTTLE_CRITICAL = 3;
+  }
+
+  HardwareFault fault_type = 3;
+}
