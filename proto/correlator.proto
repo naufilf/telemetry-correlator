@@ -4,7 +4,7 @@ package fleet.health.v1;
 
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/naufilf/correlator/proto";
+option go_package = "github.com/naufilf/telemetry-correlator/proto";
 
 // Stream A: Host telemetry
 message HostHeartbeat {
